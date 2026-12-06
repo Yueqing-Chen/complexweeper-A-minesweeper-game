@@ -1,4 +1,4 @@
-﻿# 复扫雷 · 素材更新流水线
+﻿# 复扫雷 素材更新流水线
 #   改完 D:\游戏\大肥鱼扫雷\素材\ 里的 PNG 之后跑这一条就行：
 #     1) 素材指纹比对：61 个 PNG 的 SHA-256 和上次跑完时一致 → 直接跳过（-Force 可强制跑完）
 #     2) 存档上一版导出（build\素材导出 → build\素材导出_旧）
@@ -157,7 +157,7 @@ if ($Flakes -gt 0) {
 $exe = Join-Path $root '复扫雷.exe'
 $size = [math]::Round((Get-Item $exe).Length / 1KB)
 Step '完成'
-Write-Host "版本 $verNew · 产物 复扫雷 $verNew.exe（$size KB；另有一份稳定副本 复扫雷.exe）"
+Write-Host "版本 $verNew 产物 复扫雷 $verNew.exe（$size KB；另有一份稳定副本 复扫雷.exe）"
 Write-Host "这一轮变了的槽位：$(if ($changedFiles.Count) { $changedFiles -join ' / ' } else { '（无）' })"
 Write-Host '产出：'
 Write-Host '  build\素材导出\atlas.png + atlas.json（整图与槽位表，都是原生尺寸）'

@@ -1,4 +1,4 @@
-// 复扫雷 正式版 · 主程序
+// 复扫雷 正式版 主程序
 // 纯 Win32 + GDI，无第三方库、无 libc、无运行时依赖，编译结果为单个 exe。
 const std = @import("std");
 const w = @import("win32.zig");
@@ -150,7 +150,7 @@ fn counterWidth(z: i32, digits: i32) i32 {
 }
 /// 计雷器上显示的是"这一类雷还剩几颗没标"，并且带上这一类雷自己的符号与单位：
 ///   正实雷 +k    → k（四格数字）      负实雷 −k    → −k（负号占一格，仍是四格）
-///   正虚雷 +k·i  → 三格数字 + 一格 i   负虚雷 −k·i  → 负号 + 两格数字 + 一格 i（四格）
+///   正虚雷 +ki  → 三格数字 + 一格 i   负虚雷 −ki  → 负号 + 两格数字 + 一格 i（四格）
 /// 于是标一颗负实旗帜会让那个负数朝零走，看起来就是"数字增加"。
 fn counterValue(t: usize) i32 {
     const k = game.unmarked(t);
@@ -586,7 +586,7 @@ fn paint(dc: w.HDC, L: Layout) void {
     // 没有状态行：原版扫雷底部就是空的（判据不通过时不作任何提示，只留状态枚举给自检）
 }
 
-/// 贴图按"雷的类型"查表（1 正实雷·正类空雷 / 2 负实雷·负类空雷 / 3 正虚雷·正双曲虚雷 / 4 负虚雷·负双曲虚雷）。
+/// 贴图按"雷的类型"查表（1 正实雷（正类空雷）/ 2 负实雷（负类空雷）/ 3 正虚雷（正双曲虚雷）/ 4 负虚雷（负双曲虚雷））。
 /// 1、2 两种实雷（闵可夫斯基模式下叫类空雷）两个模式共用贴图；
 /// 3、4 在闵可夫斯基模式下换成 h 前缀那几张（±j 的画法不同，那边叫类时雷）。
 /// 表由 tools/gen_atlas.js 生成，缺哪张会自动退回上一档，见 src/assets.zig。
@@ -1193,7 +1193,7 @@ fn showBestScores(highlight: bool, m: g.Mode) void {
     var tb: [64]u16 = undefined;
     var k: usize = 0;
     appendW(&tb, &k, if (highlight) w.wstr("新纪录！") else w.wstr("最高分纪录"));
-    appendW(&tb, &k, if (m == .hyper) w.wstr(" · 双曲复数模式（闵可夫斯基模式）") else w.wstr(" · 圆复数模式"));
+    appendW(&tb, &k, if (m == .hyper) w.wstr(" 双曲复数模式（闵可夫斯基模式）") else w.wstr(" 圆复数模式"));
     tb[k] = 0;
     _ = w.MessageBoxW(hwnd_main, @ptrCast(&buf), @ptrCast(&tb), w.MB.OK | w.MB.ICONINFORMATION);
 }
@@ -1565,9 +1565,9 @@ fn buildMenu() w.HMENU {
     // 两个玩法模式各是一个子菜单，难度（三档 + 自定义）在模式里面。
     // 圆点跟着"当前模式 + 当前难度"走，见 checkMenu()。
     const cplx_menu = w.CreatePopupMenu();
-    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_BEGINNER, w.wstr("初级(&B)\t9×9 · 10 雷"));
-    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_INTERMEDIATE, w.wstr("中级(&I)\t16×16 · 40 雷"));
-    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_EXPERT, w.wstr("高级(&E)\t30×16 · 99 雷"));
+    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_BEGINNER, w.wstr("初级(&B)\t9×9，10 雷"));
+    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_INTERMEDIATE, w.wstr("中级(&I)\t16×16，40 雷"));
+    _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_EXPERT, w.wstr("高级(&E)\t30×16，99 雷"));
     _ = w.AppendMenuW(cplx_menu, w.MF.SEPARATOR, 0, null);
     // 纪录放进各自的模式里：两个模式各记一套，从哪个模式的菜单点进去就看哪一套
     _ = w.AppendMenuW(cplx_menu, w.MF.STRING, IDM_BEST, w.wstr("最高分纪录(&R)…"));
@@ -1575,9 +1575,9 @@ fn buildMenu() w.HMENU {
     _ = w.AppendMenuW(game_menu, w.MF.POPUP, @intFromPtr(cplx_menu), w.wstr("圆复数模式(&C)"));
 
     const hyper_menu = w.CreatePopupMenu();
-    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_BEGINNER, w.wstr("初级(&B)\t9×9 · 10 雷"));
-    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_INTERMEDIATE, w.wstr("中级(&I)\t16×16 · 40 雷"));
-    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_EXPERT, w.wstr("高级(&E)\t30×16 · 99 雷"));
+    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_BEGINNER, w.wstr("初级(&B)\t9×9，10 雷"));
+    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_INTERMEDIATE, w.wstr("中级(&I)\t16×16，40 雷"));
+    _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_EXPERT, w.wstr("高级(&E)\t30×16，99 雷"));
     _ = w.AppendMenuW(hyper_menu, w.MF.SEPARATOR, 0, null);
     _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_BEST, w.wstr("最高分纪录(&R)…"));
     _ = w.AppendMenuW(hyper_menu, w.MF.STRING, IDM_HYPER_CUSTOM, w.wstr("自定义雷区(&C)…"));
@@ -2325,7 +2325,7 @@ fn dumpState(path: []const u8) void {
     var buf: [1024]u8 = undefined;
     var s = std.ArrayList(u8).init(std.heap.page_allocator);
     _ = &buf;
-    s.writer().print("棋盘 {d}×{d} · 雷 {d} · 已翻开 {d} · 开局格 {d}\n", .{ game.w, game.h, game.mines, game.openedCount(), game.start_cell }) catch {};
+    s.writer().print("棋盘 {d}×{d}，雷 {d}，已翻开 {d}，开局格 {d}\n", .{ game.w, game.h, game.mines, game.openedCount(), game.start_cell }) catch {};
     s.writer().print("type_total  = {d} {d} {d} {d}\n", .{ game.type_total[1], game.type_total[2], game.type_total[3], game.type_total[4] }) catch {};
     s.writer().print("flags_of    = {d} {d} {d} {d}\n", .{ game.flags_of[1], game.flags_of[2], game.flags_of[3], game.flags_of[4] }) catch {};
     s.writer().print("unmarked    = {d} {d} {d} {d}\n", .{ game.unmarked(1), game.unmarked(2), game.unmarked(3), game.unmarked(4) }) catch {};

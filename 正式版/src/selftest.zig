@@ -95,7 +95,7 @@ pub fn run(out: *std.ArrayList(u8)) u32 {
     checks = 0;
     var game: g.Game = .{};
 
-    note(out, "复扫雷 {s} · 规则自检\n==========================\n", .{ui.testAppVersion});
+    note(out, "复扫雷 {s} 规则自检\n==========================\n", .{ui.testAppVersion});
 
 // ---- 1. 随机数确定性 ----
     {

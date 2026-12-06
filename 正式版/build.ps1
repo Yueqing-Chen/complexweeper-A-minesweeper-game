@@ -1,4 +1,4 @@
-﻿# 复数扫雷 正式版 · 构建脚本
+﻿# 复数扫雷 正式版 构建脚本
 #   1) 用 Node 把 素材/ 打包成图集（src/atlas.bin + src/assets.zig）
 #   2) 用 Zig 交叉编译出原生 Windows exe（无第三方库、无 libc、无运行时依赖）
 #   3) 注入图标资源，输出单个 exe

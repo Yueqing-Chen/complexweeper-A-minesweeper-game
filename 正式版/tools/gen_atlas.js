@@ -317,7 +317,7 @@ for (const f of FAMILIES) {
     slots.forEach((s, k) => { if (s && f.fb && list[k] !== s && !has(list[k])) usingFallback.push(list[k]); });
     const missing = slots.some((s) => !s);
     if (missing) throw new Error(`${f.why}贴图缺得太多（${prefix}${f.name}_*），图集里连可退回的都没有`);
-    lines.push(`/// ${f.why}：下标是雷的类型（1 正实雷·正类空雷 / 2 负实雷·负类空雷 / 3 正虚雷·正双曲虚雷 / 4 负虚雷·负双曲虚雷），0 空着`);
+    lines.push(`/// ${f.why}：下标是雷的类型（1 正实雷（正类空雷）/ 2 负实雷（负类空雷）/ 3 正虚雷（正双曲虚雷）/ 4 负虚雷（负双曲虚雷）），0 空着`);
     lines.push(`pub const ${prefix}${f.name}_T = [5]u16{ 0, ${slots.join(', ')} };`);
   }
 }

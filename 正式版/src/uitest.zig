@@ -92,7 +92,7 @@ pub fn run(out: *std.ArrayList(u8)) u32 {
         out.writer().print("无法创建窗口\n", .{}) catch {};
         return 1;
     }
-    out.writer().print("复扫雷 {s} · 界面自检（消息级）\n====================================\n", .{ui.testAppVersion}) catch {};
+    out.writer().print("复扫雷 {s} 界面自检（消息级）\n====================================\n", .{ui.testAppVersion}) catch {};
 
 // 0) 窗口标题
     {
@@ -131,7 +131,7 @@ pub fn run(out: *std.ArrayList(u8)) u32 {
         expect(out, std.mem.indexOf(u8, help, "鼠标左键翻开格子，右键插旗") != null, "操作说明应在正文里");
         expect(out, std.mem.indexOf(u8, help, "点击人脸或者按F2 开局") != null, "开局方式应在正文里");
         expect(out, std.mem.indexOf(u8, help, "+1") == null and std.mem.indexOf(u8, help, "-1") == null, "玩法里不该出现 +1/−1 那套符号");
-        out.writer().print("0b 版本号：[{s}] · 关于程序名：[复扫雷 Complexweeper]\n", .{v}) catch {};
+        out.writer().print("0b 版本号：[{s}]，关于程序名：[复扫雷 Complexweeper]\n", .{v}) catch {};
     }
 
 // 1) 难度菜单
@@ -1016,7 +1016,7 @@ pub fn run(out: *std.ArrayList(u8)) u32 {
         expect(out, std.mem.indexOf(u8, labels2, "正类空雷") == null, "圆复数模式下不该写「正类空雷」");
         expect(out, std.mem.indexOf(u8, labels2, "正类时雷") == null, "圆复数模式下不该写「正类时雷」");
         ui.testCloseDialog();
-        out.writer().print("14f 自定义雷区：雷名随模式（实雷·虚雷 / 类空雷·类时雷）通过\n", .{}) catch {};
+        out.writer().print("14f 自定义雷区：雷名随模式（实雷/虚雷，类空雷/类时雷）通过\n", .{}) catch {};
     }
 
 // 15) 失败/胜利后的判定贴图：标错雷 / 标错空格子 / 标对雷 / 标对旗 / 标错旗

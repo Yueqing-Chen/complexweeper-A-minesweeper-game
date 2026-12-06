@@ -16,9 +16,9 @@ pub const ACHIEVABLE = [24]u16{ 0, 1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25,
 
 pub const Preset = struct { w: u16, h: u16, mines: u16, label: []const u8 };
 pub const PRESETS = [3]Preset{
-    .{ .w = 9, .h = 9, .mines = 10, .label = "初级 9×9 · 10 雷" },
-    .{ .w = 16, .h = 16, .mines = 40, .label = "中级 16×16 · 40 雷" },
-    .{ .w = 30, .h = 16, .mines = 99, .label = "高级 30×16 · 99 雷" },
+    .{ .w = 9, .h = 9, .mines = 10, .label = "初级 9×9，10 雷" },
+    .{ .w = 16, .h = 16, .mines = 40, .label = "中级 16×16，40 雷" },
+    .{ .w = 30, .h = 16, .mines = 99, .label = "高级 30×16，99 雷" },
 };
 
 /// 操作反馈
